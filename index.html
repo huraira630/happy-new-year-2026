@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Happy New Year 2026!</title>
     <style>
-        body, html {
+        body,
+        html {
             margin: 0;
             padding: 0;
             width: 100%;
@@ -31,13 +32,15 @@
 
         .content {
             z-index: 10;
-            width: 90%; /* Mobile ke liye width kam rakhi hai */
+            width: 90%;
+            /* Mobile ke liye width kam rakhi hai */
             max-width: 600px;
             pointer-events: none;
         }
 
         h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem); /* Ye screen ke hisab se font adjust karta hai */
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            /* Ye screen ke hisab se font adjust karta hai */
             margin: 0;
             text-shadow: 0 0 20px #ff0055, 0 0 30px #ff0055;
             animation: pulse 2s infinite;
@@ -45,7 +48,8 @@
         }
 
         p {
-            font-size: clamp(1rem, 4vw, 1.5rem); /* Mobile par text chota ho jayega */
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            /* Mobile par text chota ho jayega */
             margin-top: 15px;
             color: #ffd700;
             text-shadow: 1px 1px 5px #000;
@@ -64,19 +68,40 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
     </style>
 </head>
+
 <body onclick="playMusic()" ontouchstart="playMusic()">
 
     <canvas id="canvas"></canvas>
 
     <div class="content">
         <h1>Happy New Year <br> <span style="color:#e94560">2026</span></h1>
-        <p>Aapko aur aapki family ko naya saal bohat bohat Mubarak ho! ✨🌙</p>
+        <p>Naya saal aapki zindagi mein ek aisi roshni lekar aaye jo kabhi kam na ho. <br>
+            ✨ Meri dil se dua hai ki is saal aapke chehre par hamesha muskurahat rahe aur aapka dil sukoon se bhara ho.
+            🤲 Allah aapko wo har khushi ata kare jiski aapne tamanna ki hai, aur aapki raahon se har mushkil ko door
+            kar de. 🌹
+
+            Aane wala har lamha aapke liye barkat, achhi sehat aur kamyabi ki nayi dastaan likhe. 📚 Khuda kare ki aapka
+            rishta apno ke saath aur bhi gehra aur mazboot ho, aur aapka ghar hamesha hansi-mazak aur mohabbat se
+            mehakta rahe. 🏡💖 Pichli saari galtioyon or kotahiyon ko bhool kar, ek nayi umeed ke saath is naye safar ka
+            aaghaz karein. 🥂
+
+            Aapko aur aapke poore khandan ko Naya Saal bahut-bahut mubarak ho! 🎆🎈🎊
+
+            ✨🌙</p>
     </div>
 
     <div class="click-hint">TAP SCREEN FOR MUSIC 🎵</div>
@@ -88,7 +113,7 @@
     <script>
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
-        
+
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -179,4 +204,5 @@
         animate();
     </script>
 </body>
+
 </html>
