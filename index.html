@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Happy New Year 2026!</title>
     <style>
         body, html {
@@ -18,6 +18,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            touch-action: manipulation;
         }
 
         canvas {
@@ -30,28 +31,35 @@
 
         .content {
             z-index: 10;
-            pointer-events: none; /* Allows clicking through text to start music */
+            width: 90%; /* Mobile ke liye width kam rakhi hai */
+            max-width: 600px;
+            pointer-events: none;
         }
 
         h1 {
-            font-size: 4.5rem;
+            font-size: clamp(2.5rem, 8vw, 4.5rem); /* Ye screen ke hisab se font adjust karta hai */
             margin: 0;
             text-shadow: 0 0 20px #ff0055, 0 0 30px #ff0055;
             animation: pulse 2s infinite;
+            line-height: 1.2;
         }
 
         p {
-            font-size: 1.5rem;
+            font-size: clamp(1rem, 4vw, 1.5rem); /* Mobile par text chota ho jayega */
             margin-top: 15px;
-            color: #ffd700; /* Golden Color */
+            color: #ffd700;
             text-shadow: 1px 1px 5px #000;
+            padding: 0 10px;
         }
 
         .click-hint {
             position: fixed;
-            bottom: 20px;
-            font-size: 0.9rem;
-            opacity: 0.7;
+            bottom: 30px;
+            width: 100%;
+            left: 0;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
             pointer-events: none;
         }
 
@@ -62,39 +70,45 @@
         }
     </style>
 </head>
-<body onclick="playMusic()">
+<body onclick="playMusic()" ontouchstart="playMusic()">
 
     <canvas id="canvas"></canvas>
 
     <div class="content">
-        <h1>Happy New Year <br> 2026</h1>
-        <p>Aapko aur aapki family ko naya saal bohat bohat Mubarak ho! ✨</p>
+        <h1>Happy New Year <br> <span style="color:#e94560">2026</span></h1>
+        <p>Aapko aur aapki family ko naya saal bohat bohat Mubarak ho! ✨🌙</p>
     </div>
 
-    <div class="click-hint">Screen par kahin bhi click karein music ke liye 🎵</div>
+    <div class="click-hint">TAP SCREEN FOR MUSIC 🎵</div>
 
     <audio id="bgMusic" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-        </audio>
+    </audio>
 
     <script>
-        // Fireworks Animation
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
         function playMusic() {
-            document.getElementById('bgMusic').play();
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Click again to play"));
             document.querySelector('.click-hint').style.display = 'none';
         }
 
+        // Fireworks Logic (Optimized for Mobile)
         class Firework {
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = canvas.height;
                 this.targetY = Math.random() * (canvas.height / 2);
-                this.speed = 3 + Math.random() * 3;
+                this.speed = 4;
                 this.particles = [];
                 this.hue = Math.random() * 360;
                 this.dead = false;
@@ -102,29 +116,30 @@
             update() {
                 if (this.y > this.targetY) {
                     this.y -= this.speed;
-                } else {
-                    for (let i = 0; i < 50; i++) {
+                } else if (!this.dead) {
+                    for (let i = 0; i < 30; i++) {
                         this.particles.push(new Particle(this.x, this.y, this.hue));
                     }
                     this.dead = true;
                 }
             }
             draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
-                ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
-                ctx.fill();
+                if (!this.dead) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
+                    ctx.fill();
+                }
             }
         }
 
         class Particle {
             constructor(x, y, hue) {
-                this.x = x;
-                this.y = y;
+                this.x = x; this.y = y;
                 this.angle = Math.random() * Math.PI * 2;
-                this.speed = Math.random() * 5;
+                this.speed = Math.random() * 4;
                 this.friction = 0.95;
-                this.gravity = 0.1;
+                this.gravity = 0.08;
                 this.alpha = 1;
                 this.hue = hue;
             }
@@ -132,12 +147,12 @@
                 this.speed *= this.friction;
                 this.x += Math.cos(this.angle) * this.speed;
                 this.y += Math.sin(this.angle) * this.speed + this.gravity;
-                this.alpha -= 0.01;
+                this.alpha -= 0.015;
             }
             draw() {
                 ctx.globalAlpha = this.alpha;
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2);
                 ctx.fillStyle = `hsl(${this.hue}, 100%, 50%)`;
                 ctx.fill();
                 ctx.globalAlpha = 1;
@@ -148,20 +163,16 @@
         function animate() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            if (Math.random() < 0.05) fireworks.push(new Firework());
-
+            if (Math.random() < 0.04) fireworks.push(new Firework());
             fireworks.forEach((f, i) => {
                 f.update();
                 f.draw();
-                if (f.dead) {
-                    f.particles.forEach((p, j) => {
-                        p.update();
-                        p.draw();
-                        if (p.alpha <= 0) f.particles.splice(j, 1);
-                    });
-                    if (f.particles.length === 0) fireworks.splice(i, 1);
-                }
+                f.particles.forEach((p, j) => {
+                    p.update();
+                    p.draw();
+                    if (p.alpha <= 0) f.particles.splice(j, 1);
+                });
+                if (f.dead && f.particles.length === 0) fireworks.splice(i, 1);
             });
             requestAnimationFrame(animate);
         }
